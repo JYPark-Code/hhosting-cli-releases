@@ -1,9 +1,9 @@
 #!/bin/sh
-# 하나로호스팅 CLI(hh) 설치 — Linux (2026-09-28, 2026-09-29 GitHub Releases 로 이전)
+# 하나로호스팅 CLI(hhost) 설치 — Linux (2026-09-28, 2026-09-29 GitHub Releases 로 이전)
 #
 #   curl -fsSL https://raw.githubusercontent.com/JYPark-Code/hhosting-cli-releases/main/install.sh | sh
 #
-# 하는 일: OS·CPU 판별 → GitHub Releases 에서 hh-<플랫폼> 과 SHA256SUMS 를 받는다 → 체크섬 대조 → ~/.local/bin/hh 에 설치.
+# 하는 일: OS·CPU 판별 → GitHub Releases 에서 hh-<플랫폼> 과 SHA256SUMS 를 받는다 → 체크섬 대조 → ~/.local/bin/hhost 에 설치.
 # 체크섬이 다르면 설치하지 않는다. 관리자 권한(sudo)을 쓰지 않는다.
 # macOS 는 아직 배포하지 않는다(운영자 결정 2026-09-29 — Apple 서명·공증은 당분간 검토하지 않음).
 #
@@ -30,7 +30,7 @@ esac
 
 case "$(uname -s)" in
   Linux) os=linux ;;
-  Darwin) fail "macOS 용 hh 는 아직 배포하지 않습니다." ;;
+  Darwin) fail "macOS 용 hhost 는 아직 배포하지 않습니다." ;;
   *) fail "지원하지 않는 OS 입니다: $(uname -s) (Windows 는 install.ps1 을 쓰세요)" ;;
 esac
 case "$(uname -m)" in
@@ -58,10 +58,10 @@ if [ -n "${HHOSTING_CLI_VERSION:-}" ]; then
     *[!0-9A-Za-z.-]*) fail "버전 문자열이 올바르지 않습니다: $version" ;;
   esac
   from="$BASE/download/v$version"
-  printf 'hh %s (%s) 를 받는 중…\n' "$version" "$name"
+  printf 'hhost %s (%s) 를 받는 중…\n' "$version" "$name"
 else
   from="$BASE/latest/download"
-  printf 'hh 최신 버전 (%s) 를 받는 중…\n' "$name"
+  printf 'hhost 최신 버전 (%s) 를 받는 중…\n' "$name"
 fi
 
 get "$from/$name" "$tmp/$name" || fail "실행 파일을 받지 못했습니다: $from/$name"
@@ -78,11 +78,16 @@ fi
 
 mkdir -p "$DIR"
 chmod 755 "$tmp/$name"
-mv "$tmp/$name" "$DIR/hh"
-printf '설치했습니다: %s (%s)\n' "$DIR/hh" "$("$DIR/hh" version 2>/dev/null || echo '?')"
+mv "$tmp/$name" "$DIR/hhost"
+# 옛 이름(hh)은 **우리 것일 때만** 지운다 — 같은 폴더의 hh 가 다른 도구(예: 옛 hstr)일 수 있다.
+# 우리 실행 파일은 `hh version` 에 버전 숫자 한 줄만 낸다(2026-12-08 이름 변경).
+if [ -f "$DIR/hh" ] && "$DIR/hh" version 2>/dev/null | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  rm -f "$DIR/hh" && printf '옛 이름 hh 를 지웠습니다(명령 이름이 hhost 로 바뀌었습니다).\n'
+fi
+printf '설치했습니다: %s (%s)\n' "$DIR/hhost" "$("$DIR/hhost" version 2>/dev/null || echo '?')"
 
 case ":$PATH:" in
   *":$DIR:"*) ;;
   *) printf '\n%s 가 PATH 에 없습니다. 셸 설정(~/.bashrc · ~/.zshrc)에 다음 줄을 추가하세요:\n  export PATH="%s:$PATH"\n' "$DIR" "$DIR" ;;
 esac
-printf '\n다음: hh login\n'
+printf '\n다음: hhost login\n'
