@@ -1,9 +1,9 @@
-# 하나로호스팅 CLI(hh) 설치 — Windows (2026-09-28, 2026-09-29 GitHub Releases 로 이전)
+# 하나로호스팅 CLI(hhost) 설치 — Windows (2026-09-28, 2026-09-29 GitHub Releases 로 이전)
 #
 #   irm https://raw.githubusercontent.com/JYPark-Code/hhosting-cli-releases/main/install.ps1 | iex
 #
 # 하는 일: GitHub Releases 에서 hh-windows-x64.exe 와 SHA256SUMS 를 받는다 → 체크섬 대조 →
-# %LOCALAPPDATA%\hhosting\bin\hh.exe 에 설치 → 사용자 PATH 에 추가. 관리자 권한을 쓰지 않는다.
+# %LOCALAPPDATA%\hhosting\bin\hhost.exe 에 설치 → 사용자 PATH 에 추가. 관리자 권한을 쓰지 않는다.
 #
 # 환경변수: HHOSTING_CLI_BASE(릴리스 주소, 기본 https://github.com/JYPark-Code/hhosting-cli-releases/releases)
 #           HHOSTING_CLI_VERSION(예: 0.1.0 — 없으면 최신) · HHOSTING_INSTALL_DIR · HHOSTING_INSECURE_TEST=1 (install.sh 와 같다)
@@ -38,10 +38,10 @@ try {
     $version = $env:HHOSTING_CLI_VERSION
     if ($version -notmatch '^[0-9A-Za-z.-]+$') { Fail "버전 문자열이 올바르지 않습니다: $version" }
     $from = "$base/download/v$version"
-    Write-Host "hh $version ($name) 를 받는 중…"
+    Write-Host "hhost $version ($name) 를 받는 중…"
   } else {
     $from = "$base/latest/download"
-    Write-Host "hh 최신 버전 ($name) 를 받는 중…"
+    Write-Host "hhost 최신 버전 ($name) 를 받는 중…"
   }
 
   $exe = Join-Path $tmp $name
@@ -60,8 +60,15 @@ try {
   if ($sig.Status -ne 'Valid' -and $sig.Status -ne 'NotSigned') { Fail "코드 서명이 올바르지 않습니다: $($sig.Status)" }
 
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
-  Move-Item -Force $exe (Join-Path $dir 'hh.exe')
-  Write-Host "설치했습니다: $(Join-Path $dir 'hh.exe') ($(& (Join-Path $dir 'hh.exe') version))"
+  Move-Item -Force $exe (Join-Path $dir 'hhost.exe')
+  # 옛 이름(hh.exe)은 지운다 — 윈도우 기본 C:\Windows\hh.exe(HTML 도움말)에 가려 실행되지 않던 이름이다(2026-12-08).
+  # 이 폴더는 우리 설치 전용이라 남의 파일을 지울 일이 없다.
+  $legacy = Join-Path $dir 'hh.exe'
+  if (Test-Path $legacy) {
+    Remove-Item -Force $legacy -ErrorAction SilentlyContinue
+    Write-Host '옛 이름 hh.exe 를 지웠습니다(명령 이름이 hhost 로 바뀌었습니다).'
+  }
+  Write-Host "설치했습니다: $(Join-Path $dir 'hhost.exe') ($(& (Join-Path $dir 'hhost.exe') version))"
 
   $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
   if ($env:HHOSTING_NO_MODIFY_PATH -eq '1') {
@@ -72,7 +79,7 @@ try {
     Write-Host "사용자 PATH 에 $dir 를 추가했습니다. 새 터미널부터 적용됩니다."
   }
   Write-Host ''
-  Write-Host '다음: hh login'
+  Write-Host '다음: hhost login'
 } finally {
   Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 }
