@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hhosting": {
+      "command": "hhost",
+      "args": ["mcp"]
+    }
+  }
+}

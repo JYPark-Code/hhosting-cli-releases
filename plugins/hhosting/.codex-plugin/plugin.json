@@ -1,0 +1,10 @@
+{
+  "name": "hhosting",
+  "version": "0.1.0",
+  "description": "하나로호스팅(hhosting) — 「하나로호스팅에 배포해 줘」로 점검·새 서버·배포·주소 확인까지, 서버 조회·전원·스냅샷·방화벽, hhost 설치·로그인 점검. 명령줄 도구 hhost 의 MCP 서버를 함께 연결합니다.",
+  "author": { "name": "하나로호스팅" },
+  "homepage": "https://www.hhosting.co.kr/docs/mcp",
+  "keywords": ["hhosting", "deploy", "vps", "korean", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
