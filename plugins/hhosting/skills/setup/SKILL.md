@@ -9,7 +9,7 @@ hhost 가 있어야 하나로호스팅 배포·서버 도구가 동작합니다.
 
 ## 순서
 
-1. `hhost version` 으로 설치와 버전을 확인합니다. **0.6.7 이상**이어야 합니다(앱에 맞는 사양 추천이 이 판부터 들어 있습니다).
+1. `hhost version` 으로 설치와 버전을 확인합니다. **0.6.8 이상**이어야 합니다(앱에 맞는 사양 추천과 지금의 승인 안내 문구가 이 판에 맞춰져 있습니다).
    - 없으면 설치 명령을 안내하고, 사용자가 원하면 실행합니다(관리자 권한 없이 사용자 폴더에 설치됩니다):
      - Windows(PowerShell): `irm https://raw.githubusercontent.com/JYPark-Code/hhosting-cli-releases/main/install.ps1 | iex`
      - Linux: `curl -fsSL https://raw.githubusercontent.com/JYPark-Code/hhosting-cli-releases/main/install.sh | sh`

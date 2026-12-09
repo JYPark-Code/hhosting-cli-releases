@@ -1,7 +1,7 @@
 # 하나로호스팅 플러그인 (Claude Code · Codex)
 
 Claude Code·Codex 에 하나로호스팅 배포·서버 관리 스킬과 hhost MCP 서버를 한 번에 연결합니다.
-명령줄 도구 [hhost](https://github.com/JYPark-Code/hhosting-cli-releases) 0.6.7 이상이 설치·로그인돼 있어야 합니다(터미널에서 `hhost` 실행).
+명령줄 도구 [hhost](https://github.com/JYPark-Code/hhosting-cli-releases) 0.6.8 이상이 설치·로그인돼 있어야 합니다(터미널에서 `hhost` 실행).
 
 ## 설치
 
